@@ -1,0 +1,35 @@
+{
+  "classes": {
+    "0": "Idle",
+    "1": "Underutilized",
+    "2": "Active"
+  },
+  "hours_per_month": 730,
+  "model": "Random Forest",
+  "n_features": 71,
+  "n_train_windows": 13109,
+  "price_per_vcpu_hour": 0.048,
+  "seed": 42,
+  "tau": 0.8,
+  "thresholds": {
+    "idle_cpu_pct": 5.0,
+    "idle_net_kbps": 5.0,
+    "under_cpu_pct": 40.0,
+    "under_mem_pct": 50.0,
+    "under_min_cores": 2
+  },
+  "train_cutoff": "2013-08-31",
+  "training_date": "2026-11-19",
+  "waste_fraction": {
+    "Active": 0.0,
+    "Idle": 1.0,
+    "Underutilized": 0.5
+  },
+  "windows": {
+    "future_days": 7,
+    "history_days": 14,
+    "min_samples_per_day": 200,
+    "min_valid_future_days": 6,
+    "min_valid_history_days": 12
+  }
+}

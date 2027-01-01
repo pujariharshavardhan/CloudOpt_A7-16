@@ -1,0 +1,4 @@
+method,n_windows,bill,oracle_waste,recommendations,claimed_savings,correct_savings,dangerous_stops,correct_pct_of_oracle,claimed_pct_of_bill
+Threshold rule,592,14281.34,6418.94,392,6402.82,4910.98,16,76.51,44.83
+Random Forest (all),592,14281.34,6418.94,374,5910.91,4822.27,10,75.13,41.39
+Random Forest (tau >= 0.8),592,14281.34,6418.94,245,3290.11,2927.23,3,45.6,23.04

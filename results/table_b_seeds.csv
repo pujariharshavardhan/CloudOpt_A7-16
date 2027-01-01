@@ -1,0 +1,8 @@
+seed,model,n_train,n_test,model_accuracy,model_macro_f1,rule_accuracy,model_accuracy_at_0.8,coverage_at_0.8
+42,Random Forest,13109,3401,0.8409,0.803,0.8389,0.9156,0.6378
+1,Random Forest,13152,3377,0.833,0.8175,0.8223,0.9112,0.6334
+2,Random Forest,13172,3365,0.8351,0.8156,0.8452,0.9,0.6594
+3,Random Forest,13109,3434,0.8197,0.7792,0.8241,0.9016,0.5917
+4,Random Forest,13171,3371,0.8036,0.7574,0.8158,0.9056,0.6004
+mean,Random Forest,13142.6,3389.6,0.8265,0.7945,0.8293,0.9068,0.6245
+std,Random Forest,31.7,28.3,0.0149,0.0258,0.0123,0.0066,0.028

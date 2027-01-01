@@ -1,0 +1,36 @@
+{
+  "class_counts": {
+    "Active": 11505,
+    "Idle": 15980,
+    "Underutilized": 5461
+  },
+  "class_share_pct": {
+    "Active": 34.92,
+    "Idle": 48.5,
+    "Underutilized": 16.58
+  },
+  "first_day": "2013-07-01",
+  "last_day": "2013-09-29",
+  "min_samples_per_day": 200,
+  "n_features": 71,
+  "n_samples_total": 12328369,
+  "n_vms": 500,
+  "n_vms_with_days": 500,
+  "n_vms_with_windows": 500,
+  "n_windows": 32946,
+  "split": {
+    "n_test_vms": 150,
+    "n_test_windows": 3401,
+    "n_train_vms": 350,
+    "n_train_windows": 13109,
+    "seed": 42
+  },
+  "vm_days_after_drop": 41962,
+  "vm_days_before_drop": 44339,
+  "vm_days_dropped_lt_min_samples": 2377,
+  "window_candidates": 33796,
+  "window_start_first": "2013-07-15",
+  "window_start_last": "2013-09-23",
+  "windows_skipped_future_lt_min": 804,
+  "windows_skipped_history_lt_min": 46
+}

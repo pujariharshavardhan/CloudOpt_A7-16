@@ -1,0 +1,22 @@
+{
+  "region": "us-east-1",
+  "location": "US East (N. Virginia)",
+  "currency": "USD",
+  "retrieved": "approximate list prices, not fetched from the Pricing API; replace via the Boto3 adapter",
+  "as_of": "2026-11-19 (bundled when the simulated adapter was written; AWS list prices as commonly published, unchanged for these types for several years)",
+  "notes": "On-demand, Linux, shared tenancy, no pre-installed software. Used only by the simulated adapter (F12). The Boto3 adapter asks the AWS Pricing API instead.",
+  "ec2_on_demand_linux_hourly": {
+    "t3.nano": 0.0052, "t3.micro": 0.0104, "t3.small": 0.0208, "t3.medium": 0.0416,
+    "t3.large": 0.0832, "t3.xlarge": 0.1664, "t3.2xlarge": 0.3328,
+    "m5.large": 0.096, "m5.xlarge": 0.192, "m5.2xlarge": 0.384, "m5.4xlarge": 0.768, "m5.8xlarge": 1.536,
+    "r5.large": 0.126, "r5.xlarge": 0.252, "r5.2xlarge": 0.504, "r5.4xlarge": 1.008, "r5.8xlarge": 2.016
+  },
+  "ebs_gb_month": {
+    "gp2": 0.10, "gp3": 0.08, "io1": 0.125, "io2": 0.125, "st1": 0.045, "sc1": 0.015, "standard": 0.05
+  },
+  "ebs_snapshot_gb_month": 0.05,
+  "eip_idle_hourly": 0.005,
+  "rds_on_demand_hourly": {
+    "db.t3.micro": 0.017, "db.t3.small": 0.034, "db.t3.medium": 0.068, "db.m5.large": 0.171
+  }
+}

@@ -1,0 +1,20 @@
+# LocalStack for the CloudOpt live-API demo without an AWS account (docs/LOCALSTACK.md, option A).
+#
+#   docker compose -f docker-compose.localstack.yml up          # Ctrl+C to stop; data is not kept
+#   python -m cloudopt demo --endpoint-url http://localhost:4566 --seed
+#
+# Only EC2 and CloudWatch are needed (RDS is inventory-only and is skipped when absent).
+# Recent LocalStack releases may require a free LocalStack account and an auth token: if the
+# container refuses to start without one, set LOCALSTACK_AUTH_TOKEN in your shell (or a .env
+# file next to this one, which .gitignore already excludes) -- check localstack.cloud for the
+# current terms. Option B in docs/LOCALSTACK.md (moto server) needs neither Docker nor an account.
+services:
+  localstack:
+    image: localstack/localstack:${LOCALSTACK_VERSION:-latest}
+    container_name: cloudopt-localstack
+    ports:
+      - "127.0.0.1:4566:4566"            # one edge port for every AWS service
+    environment:
+      - SERVICES=ec2,cloudwatch
+      - AWS_DEFAULT_REGION=us-east-1
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:-}

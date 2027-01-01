@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudopt"
+version = "0.1.0"
+description = "CloudOpt: predictive analytics framework for cloud resource efficiency and cost management (MBU capstone, Batch A7-16)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ram" }]
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "scikit-learn>=1.2",
+    "matplotlib>=3.6",
+    "joblib>=1.2",
+    "SQLAlchemy>=2.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.22",
+    "APScheduler>=3.10",
+    "boto3>=1.26",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "httpx>=0.24"]
+models = ["lightgbm>=3.3", "xgboost>=1.7"]
+aws-mock = ["moto[ec2,cloudwatch,rds]>=5"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cloudopt*", "ml*", "engine*", "collector*", "api*", "db*"]
+
+[tool.setuptools.package-data]
+"cloudopt.aws" = ["*.json", "*.csv.gz", "*.LICENSE.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

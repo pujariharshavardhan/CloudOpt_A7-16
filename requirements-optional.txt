@@ -1,0 +1,7 @@
+# Optional: comparison models (AC-3.2) and AWS mocking (AC-4.4).
+# If any of these fail to install (e.g. on Windows), Part 1 still runs and
+# Table A marks the missing models as "not run on this machine".
+lightgbm>=3.3
+xgboost>=1.7
+moto[ec2,cloudwatch,rds,server]>=5   # mock_aws API (moto 5) for tests/test_boto3_adapter.py; [server] gives
+                                     # moto_server (docs/LOCALSTACK.md option B, tests/test_localstack_e2e.py)

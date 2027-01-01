@@ -1,0 +1,2 @@
+Timestamp [ms],CPU cores,CPU capacity provisioned [MHZ],CPU usage [MHZ],CPU usage [%],Memory capacity provisioned [KB],Memory usage [KB],Disk read throughput [KB/s],Disk write throughput [KB/s],Network received throughput [KB/s],Network transmitted throughput [KB/s]
+1380542400,4,11703.9978,0.0,0.0,16777216.0,0.0,0.0,0.0,0.0,0.0

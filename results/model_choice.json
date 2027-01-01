@@ -1,0 +1,14 @@
+{
+  "chosen_model": "Random Forest",
+  "criterion": "highest mean 5-fold GroupKFold (groups = vm_id) CV accuracy on the training windows; the test set is not used",
+  "cv_accuracy": {
+    "LightGBM": 0.9057,
+    "Logistic Regression": 0.8665,
+    "Random Forest": 0.9105,
+    "XGBoost": 0.9051
+  },
+  "n_test": 3401,
+  "n_train": 13109,
+  "seed": 42,
+  "skipped": {}
+}

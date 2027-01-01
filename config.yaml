@@ -1,0 +1,63 @@
+# CloudOpt configuration (AC-0.2). Every tunable value named by the Guide lives here.
+# Any value can be overridden by an environment variable:
+#   CLOUDOPT_<SECTION>__<KEY>=value      e.g.  CLOUDOPT_DB__URL=postgresql://user:pw@host/cloudopt
+# Values are parsed as YAML, so CLOUDOPT_MODEL__TAU=0.9 gives a float.
+# CLOUDOPT_CONFIG=/path/to/other.yaml selects a different file.
+
+thresholds:            # labelling rule A3 (engine/rules.py)
+  idle_cpu_pct: 5.0        # Idle: max daily CPU p95 below this (%); also the "busy" sample cut-off
+  idle_net_kbps: 5.0       # Idle: mean network (rx+tx) below this (KB/s)
+  under_cpu_pct: 40.0      # Underutilized: max daily CPU p95 below this (%)
+  under_mem_pct: 50.0      # Underutilized: max daily memory below this (%)
+  under_min_cores: 2       # Underutilized needs at least this many vCPUs
+
+windows:               # sliding windows, Step 4
+  history_days: 14
+  future_days: 7
+  min_valid_history_days: 12
+  min_valid_future_days: 6
+  min_samples_per_day: 200
+
+model:
+  tau: 0.8                 # confidence gate for recommendations / coverage
+
+cost:                  # all prices and costs are stored and computed in US dollars (AWS list prices)
+  price_per_vcpu_hour: 0.048   # USD; the study's assumed price (Guide), kept in USD so results/ reproduce the Guide
+  hours_per_month: 730
+
+display:               # presentation only (decision F24): the API, dashboard, CLI and report show this currency;
+                       # the database, engine, price tables and the Part 1 study stay in USD
+  currency: INR            # INR | USD (USD restores dollar display; usd_to_inr is then ignored)
+  usd_to_inr: 88.0         # rupees per US dollar. APPROXIMATE PLACEHOLDER assumed on 2026-11-19, NOT a live
+                           # rate: set it to the current rate (e.g. the RBI reference rate) before the review.
+                           # Override without editing: CLOUDOPT_DISPLAY__USD_TO_INR=<rate>
+
+split:                 # Step 5 (ml/split.py)
+  seed: 42
+  test_fraction: 0.3
+  train_cutoff: 2013-08-31
+  test_start: 2013-09-01
+  cost_weeks: [2013-09-01, 2013-09-08, 2013-09-15, 2013-09-22]
+
+aws:
+  region: us-east-1
+  adapter: simulated       # simulated | boto3
+  endpoint_url: null       # boto3 only: AWS-compatible endpoint (LocalStack / moto server), e.g.
+                           # http://localhost:4566; null = real AWS (docs/LOCALSTACK.md)
+  protected_tag:
+    key: Environment
+    value: production
+
+db:
+  url: sqlite:///cloudopt.db
+
+schedule:
+  collect_interval_minutes: 60   # collection hourly
+  analyse_time: "00:30"          # daily analysis + cost + recommendations
+
+data:
+  repo_url: https://github.com/muse-research-lab/cloud-forecast-data-persistence
+  months: ["201307", "201308", "201309"]
+  files_per_month: 500
+  data_dir: data
+  results_dir: results
